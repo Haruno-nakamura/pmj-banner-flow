@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMJ DSPバナー リサイズ・制作 業務フロー図</title>
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --sub: #5b5b7a;
+    --line: #d9d9e6;
+    --accent: #3a5bd9;
+    --green: #2e9e5b;
+    --warn: #d94a3a;
+    --gold: #c89200;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;
+    color: var(--ink); margin: 0; padding: 0 0 80px; background: #f6f7fb; line-height: 1.7;
+  }
+  header {
+    background: linear-gradient(135deg,#1a1a2e,#2d2d54); color: #fff;
+    padding: 32px 40px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 24px; }
+  header p { margin: 0; color: #c7c9e6; font-size: 14px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  section {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 24px 28px; margin: 24px 0; box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  h2 { font-size: 18px; margin: 0 0 18px; padding-left: 12px; border-left: 5px solid var(--accent); }
+
+  /* ===== スイムレーン ===== */
+  .swim {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .col-s  { width: 43%; }
+  .col-c  { width: 14%; }
+  .col-d  { width: 43%; }
+
+  .lane-head {
+    padding: 11px 20px;
+    font-weight: 700;
+    font-size: 15px;
+    text-align: center;
+    letter-spacing: .04em;
+  }
+  .lane-head.s { background: #3a5bd9; color: #fff; }
+  .lane-head.d { background: #2e9e5b; color: #fff; }
+  .c-head { background: #3c3c5a; }
+
+  td.s { background: #f0f3ff; padding: 5px 12px; vertical-align: top; }
+  td.d { background: #f0faf4; padding: 5px 12px; vertical-align: top; }
+  td.c { background: #f5f5f8; padding: 4px 6px; vertical-align: middle; text-align: center; }
+
+  .card {
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    background: #fff;
+    margin: 3px 0;
+  }
+  .card.s { border: 2px solid #3a5bd9; }
+  .card.d { border: 2px solid #2e9e5b; }
+  .card sub { font-size: 11px; color: var(--sub); display: block; margin-top: 2px; }
+
+  .num {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .num.s { background: #3a5bd9; color: #fff; }
+  .num.d { background: #2e9e5b; color: #fff; }
+
+  .av { text-align: center; font-size: 20px; color: #aaa; line-height: 1; padding: 3px 0; }
+
+  .handoff {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    text-shadow: 0 0 6px rgba(200,146,0,.3);
+  }
+  .handoff-label {
+    font-size: 10px;
+    color: var(--gold);
+    font-weight: 700;
+    display: block;
+    margin-top: 2px;
+    letter-spacing: .06em;
+  }
+
+  /* ===== テーブル共通 ===== */
+  table.info { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  table.info th, table.info td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+  table.info th { background: #eef0fb; }
+
+  .tag { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 12px; font-weight: 700; }
+  .t-s    { background: #eef1fb; color: #3a5bd9; }
+  .t-d    { background: #eef9f1; color: #2e9e5b; }
+  .t-both { background: #fdf3e0; color: #b8860b; }
+
+  .note { font-size: 13px; color: var(--sub); margin-top: 12px; }
+
+  footer { text-align: center; color: var(--sub); font-size: 12px; margin-top: 32px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PMJ DSPバナー　リサイズ・制作　業務フロー図</h1>
+  <p>対象：Panasonicビューティートワレ DL-RT50-WS　／　管理単位＝案件（クリエイティブシート1受領ごと）　／　2担当制（営業・デザイナー）</p>
+</header>
+
+<main>
+
+<!-- ① 登場人物 -->
+<section>
+  <h2>登場人物と役割分担</h2>
+  <table class="info">
+    <tr>
+      <th style="width:120px">担当</th>
+      <th>主な役割</th>
+      <th>使用ツール</th>
+    </tr>
+    <tr>
+      <td><span class="tag t-s">🧑‍💼 営業</span></td>
+      <td>PMJ窓口・クリエイティブシート受領・素材調達（コンテンツサーブ）・スプレッドシートへの貼り付け・Slack連絡・最終納品</td>
+      <td>コンテンツサーブ、Google スプレッドシート、Slack、Google ドライブ</td>
+    </tr>
+    <tr>
+      <td><span class="tag t-d">🎨 デザイナー</span></td>
+      <td>GASボタン実行・仕様シート確認・点数照合・CSVダウンロード・Illustratorで制作・<strong>JSXスクリプト実行（フォルダ作成＋書き出し＋リネーム全自動）</strong>・Google ドライブ納品アップ</td>
+      <td>Google スプレッドシート（GASメニュー）、Illustrator、Google ドライブ</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ② フロー図 -->
+<section>
+  <h2>業務フロー（スイムレーン）</h2>
+
+  <table class="swim">
+    <col class="col-s"><col class="col-c"><col class="col-d">
+    <!-- ヘッダー -->
+    <tr>
+      <td><div class="lane-head s">🧑‍💼　営業</div></td>
+      <td class="c-head"></td>
+      <td><div class="lane-head d">🎨　デザイナー</div></td>
+    </tr>
+
+    <!-- ① -->
+    <tr>
+      <td class="s">
+        <div class="card s">
+          <span class="num s">1</span>
+          <span>PMJからクリエイティブシートを受領</span>
+        </div>
+      </td>
+      <td class="c"></td>
+      <td class="d"></td>
+    </tr>
+    <tr>
+      <td class="s"><div class="av">↓</div></td>
+      <td class="c"></td>
+      <td class="d"></td>
+    </tr>
+
+    <!-- ② -->
+    <tr>
+      <td class="s">
+        <div class="card s">
+          <span class="num s">2</span>
+          <span>素材の不足確認<sub>掲載面・パターン数・ロゴ有無など</sub></span>
+        </div>
+      </td>
+      <td class="c"></td>
+      <td class="d"></td>
+    </tr>
+    <tr>
+      <td class="s"><div class="av">↓</div></td>
+      <td class="c"></td>
+      <td class="d"></td>
+    </tr>
+
+    <!-- ③ -->
+    <tr>
+      <td class="s">
+        <div class="card s">
+          <span class="num s">3</span>
+          <span>コンテンツサーブから素材をDL</span>
+        </div>
+      </td>
+      <td class="c"></td>
+      <td class="d"></td>
+    </tr>
+    <tr>
+      <td class="s"><div class="av">↓</div></td>
+      <td class="c"></td>
+      <td class="d"></td>
+    </tr>
+
+    <!-- ④ -->
+    <tr>
+      <td class="s">
+        <div class="card s">
+          <span class="num s">4</span>
+          <span>スプレッドシートにクリエイティブシートを貼り付け<sub>RAWシート → Z1に点数自動表示</sub></span>
+        </div>
+      </td>
+      <td class="c"></td>
+      <td class="d"></td>
+    </tr>
+    <tr>
+      <td class="s"><div class="av">↓</div></td>
+      <td class="c"></td>
+      <td class="d"></td>
+    </tr>
+
+    <!-- ⑤ → ⑥ バトン渡し -->
+    <tr>
+      <td class="s">
+        <div class="card s">
+          <span class="num s">5</span>
+          <span>デザイナーへSlackで連絡＋素材共有<sub>スプレッドシートURLと素材フォルダを通知</sub></span>
+        </div>
+      </td>
+      <td class="c">
+        <div class="handoff">→</div>
+        <span class="handoff-label">Slack<br>通知</span>
+      </td>
+      <td class="d">
+        <div class="card d">
+          <span class="num d">6</span>
+          <span>GASボタン押下 → OUTPUTシート（仕様書）が書き出される<sub>「📦 バナー管理」メニューから実行</sub></span>
+        </div>
+      </td>
+    </tr>
+
+    <!-- ⑦ -->
+    <tr>
+      <td class="s"></td>
+      <td class="c"></td>
+      <td class="d"><div class="av">↓</div></td>
+    </tr>
+    <tr>
+      <td class="s"></td>
+      <td class="c"></td>
+      <td class="d">
+        <div class="card d">
+          <span class="num d">7</span>
+          <span>OUTPUTシートで点数確認 → CSVダウンロード<sub>点数チェックシートでRAW点数と照合 ／ CSVはJSXスクリプトに渡す</sub></span>
+        </div>
+      </td>
+    </tr>
+
+    <!-- ⑧ -->
+    <tr>
+      <td class="s"></td>
+      <td class="c"></td>
+      <td class="d"><div class="av">↓</div></td>
+    </tr>
+    <tr>
+      <td class="s"></td>
+      <td class="c"></td>
+      <td class="d">
+        <div class="card d">
+          <span class="num d">8</span>
+          <span>Illustratorでレイアウト制作<sub>AIファイル名：{パターン}_wlogo.ai / {パターン}_nologo.ai<br>アートボード名：サイズ文字列（例: 300x250）</sub></span>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="s"></td>
+      <td class="c"></td>
+      <td class="d"><div class="av">↓</div></td>
+    </tr>
+    <tr>
+      <td class="s"></td>
+      <td class="c"></td>
+      <td class="d">
+        <div class="card d" style="border-color:#c89200; background:#fffdf0;">
+          <span class="num d" style="background:#c89200;">★</span>
+          <span style="color:#7a5900;"><strong>banner_export.jsx を実行</strong><br>
+          <sub>→ CSV読み込み → AIファイルを開く → アートボード名でサイズ照合 → フォルダ自動作成 → JPG書き出し → 全90点リネーム完了</sub></span>
+        </div>
+      </td>
+    </tr>
+
+    <!-- ⑨ → ⑩ バトン戻し -->
+    <tr>
+      <td class="s"></td>
+      <td class="c"></td>
+      <td class="d"><div class="av">↓</div></td>
+    </tr>
+    <tr>
+      <td class="s">
+        <div class="card s">
+          <span class="num s">10</span>
+          <span>PMJへ納品<sub>Google ドライブURLを送付して完了</sub></span>
+        </div>
+      </td>
+      <td class="c">
+        <div class="handoff">←</div>
+        <span class="handoff-label">Drive<br>URL共有</span>
+      </td>
+      <td class="d">
+        <div class="card d">
+          <span class="num d">9</span>
+          <span>Google ドライブに成果物をアップ<sub>納品チェックシートでファイル名・KB・px照合</sub></span>
+        </div>
+      </td>
+    </tr>
+
+    <!-- 余白 -->
+    <tr>
+      <td class="s" style="height:16px;"></td>
+      <td class="c"></td>
+      <td class="d"></td>
+    </tr>
+  </table>
+
+  <p class="note">
+    青＝営業タスク　／　緑＝デザイナータスク　／　金矢印＝バトン渡し（Slack通知 or Drive URL共有）
+  </p>
+</section>
+
+<!-- ③ 自動化のポイント -->
+<section>
+  <h2>自動化のポイント</h2>
+  <table class="info">
+    <tr>
+      <th style="width:180px">ステップ</th>
+      <th>自動化前（手動）</th>
+      <th>自動化後（スクリプト）</th>
+    </tr>
+    <tr>
+      <td><span class="tag t-s">⑤ ファイル名生成</span></td>
+      <td>クリエイティブシートを目視し、90点分のファイル名を手入力</td>
+      <td>GASボタン1回押下 → 全点名自動生成・CSV出力</td>
+    </tr>
+    <tr>
+      <td><span class="tag t-d">⑧-A フォルダ作成</span></td>
+      <td>パターン×ロゴ分のフォルダを手動作成（例: 01_RT50_nanoex1/wlogo/）</td>
+      <td rowspan="3" style="background:#f0faf4; vertical-align:middle; text-align:center;">
+        <strong style="font-size:16px; color:#2e9e5b;">★ banner_export.jsx が一括実行</strong><br>
+        <span style="font-size:12px; color:#5b5b7a; display:block; margin-top:6px;">CSVを選択 → AIフォルダを選択 → 書き出し先を選択<br>→ 全90点フォルダ作成＋書き出し＋命名 完了</span>
+      </td>
+    </tr>
+    <tr>
+      <td><span class="tag t-d">⑧-B 書き出し</span></td>
+      <td>各アートボードを手動で書き出し（Illustratorで90回）</td>
+    </tr>
+    <tr>
+      <td><span class="tag t-d">⑧-C リネーム</span></td>
+      <td>書き出しファイルを1点ずつファイル名ルールに従ってリネーム</td>
+    </tr>
+  </table>
+  <p class="note">✅ ⑧-A / ⑧-B / ⑧-C の3ステップがゼロに。90点分の手作業が3回のダイアログに集約されました。</p>
+</section>
+
+<!-- ④ AIファイル・アートボード命名規約 -->
+<section>
+  <h2>デザイナー向け：AIファイル・アートボード命名規約</h2>
+  <table class="info">
+    <tr>
+      <th style="width:180px">対象</th>
+      <th>規則</th>
+      <th style="width:240px">例</th>
+    </tr>
+    <tr>
+      <td><strong>AIファイル名</strong></td>
+      <td><code>{パターン名}_wlogo.ai</code> または <code>{パターン名}_nologo.ai</code></td>
+      <td><code>nanoex1_wlogo.ai</code><br><code>nanoex1_nologo.ai</code></td>
+    </tr>
+    <tr>
+      <td><strong>アートボード名</strong></td>
+      <td>サイズ文字列をそのままアートボード名に設定</td>
+      <td><code>300x250</code>、<code>160x600</code>、<code>320x50</code> など</td>
+    </tr>
+    <tr>
+      <td><strong>レイアウト自由度</strong></td>
+      <td colspan="2">上記の命名規則さえ守れば、レイアウト・レイヤー構成はデザイナーの裁量</td>
+    </tr>
+  </table>
+  <p class="note">wlogo / nologo はレイアウトが変わるため別ファイルで管理します。</p>
+</section>
+
+<!-- ⑤ スプレッドシート構成 -->
+<section>
+  <h2>スプレッドシート構成（4シート）</h2>
+  <table class="info">
+    <tr>
+      <th>#</th><th>シート名</th><th>主な使用者</th><th>役割</th>
+    </tr>
+    <tr>
+      <td>①</td>
+      <td><strong>RAW</strong></td>
+      <td><span class="tag t-s">営業</span></td>
+      <td>クリエイティブシートをそのまま貼り付け。Z1セルに総点数を自動表示。</td>
+    </tr>
+    <tr>
+      <td>②</td>
+      <td><strong>OUTPUT</strong></td>
+      <td><span class="tag t-d">デザイナー</span></td>
+      <td>GAS実行後に生成される制作指示書。ファイル名一覧・チェックリストを含む。</td>
+    </tr>
+    <tr>
+      <td>③</td>
+      <td><strong>点数チェック</strong></td>
+      <td><span class="tag t-both">営業・デザイナー</span></td>
+      <td>RAWの点数と OUTPUT の点数を照合。不一致を検知するための突合シート。</td>
+    </tr>
+    <tr>
+      <td>④</td>
+      <td><strong>納品チェック</strong></td>
+      <td><span class="tag t-both">デザイナー・営業</span></td>
+      <td>Drive アップ後にファイル名・KB・px を OUTPUT と自動照合（GASで取得）。</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ④ ファイル命名ルール -->
+<section>
+  <h2>ファイル命名ルール</h2>
+  <table class="info">
+    <tr>
+      <th>フォーマット</th>
+      <td colspan="2"><code>{W}x{H}-Panasonic-BIDETTOILET-RT50-{パターン固有名}-{ロゴ}-{入稿日}-{略称}.jpg</code></td>
+    </tr>
+    <tr>
+      <th>パターン固有名</th>
+      <td>
+        nanoex1（①）／ nanoex2（②）／ araigokochi（③）<br>
+        toritsuke（④）／ stainless（⑤）
+      </td>
+      <td style="width:200px; color:var(--sub); font-size:12px;">※ DL-RT50-WS の場合</td>
+    </tr>
+    <tr>
+      <th>ロゴ区分</th>
+      <td colspan="2">ロゴあり → <code>wlogo</code>　／　ロゴなし → <code>nologo</code></td>
+    </tr>
+  </table>
+</section>
+
+<footer>PMJ DSPバナー制作管理フロー ／ Panasonic ビューティートワレ DL-RT50-WS ／ ver.2.0（JSX自動書き出し対応）</footer>
+</main>
+</body>
+</html>
